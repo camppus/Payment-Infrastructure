@@ -10,10 +10,6 @@ import java.time.Instant;
 import java.util.Optional;
 
 
-enum UserRole {
-    ADMIN,
-    CLIENT
-}
 
 @Getter
 public class User extends Entity {
@@ -31,7 +27,7 @@ public class User extends Entity {
         this.role = role;
     }
 
-    static User create(Name name , Email email , Password password) {
+    public  static User create(Name name , Email email , Password password) {
         Instant now = Instant.now();
         Id id = Id.generate();
         return new User(id , now , Optional.ofNullable(now) , name , email , password , UserRole.CLIENT , true);
@@ -56,8 +52,4 @@ public class User extends Entity {
         this.touch();
     }
 
-    public void changeName(Name name) {
-        this.name = name;
-        this.touch();
-    }
 }
