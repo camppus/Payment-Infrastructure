@@ -1,5 +1,7 @@
 package kommasz.com.server.shared.Entities;
 
+import java.util.Objects;
+
 public class ObjectValues<T> {
 
     private final  T value;
@@ -8,7 +10,11 @@ public class ObjectValues<T> {
         this.value = value;
     }
 
-    protected  T getValue() {
+    public   T getValue() {
         return  this.value;
+    }
+
+    public boolean isEqual(ObjectValues<?> other) {
+        return other != null && Objects.equals(this.value, other.value);
     }
 }

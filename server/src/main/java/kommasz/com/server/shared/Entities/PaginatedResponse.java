@@ -10,7 +10,8 @@ import java.util.List;
 @Getter
 public class PaginatedResponse<T> {
     private  final List<T> data;
-    private  final int page;
+    private  final long page;
     private  final  int limit;
-    private final  int lastPage;
+    private final  long lastPage;
+    private  final  long total;
 }

@@ -7,7 +7,7 @@ import org.springframework.security.crypto.bcrypt.BCrypt;
 import org.springframework.stereotype.Component;
 
 @Primary
-@Component("bcrypt")
+@Component()
 public class BcryptProvider  implements HasherService  {
     @Override
     public String hash(String plainText) {
