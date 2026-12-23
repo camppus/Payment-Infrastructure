@@ -24,8 +24,10 @@ public class IP extends ObjectValues<String> {
 
         try {
             InetAddress.getByName(value);
-        } catch (UnknownHostException e) {
+        } catch (UnknownHostException e)
+        {
             throw new IllegalArgumentException("Invalid IP address", e);
         }
     }
 }
+

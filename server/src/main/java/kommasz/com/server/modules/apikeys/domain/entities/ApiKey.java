@@ -6,12 +6,9 @@ import kommasz.com.server.shared.Entities.Entity;
 import kommasz.com.server.shared.ObjectValues.Id;
 import lombok.Getter;
 
+import java.security.SecureRandom;
 import java.time.Instant;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 
 @Getter
 public class ApiKey extends Entity {
@@ -28,12 +25,12 @@ public class ApiKey extends Entity {
     private Set<IP> allowedIps;
     private final Set<ApiKeyScope> scopes;
 
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
     public ApiKey(
             Id id,
             Id ownerId,
             ApiKeyEnvironment environment,
             ApikeyStatus status,
-            String prefix,
             String keyHash,
             String title,
             String description,
@@ -43,18 +40,14 @@ public class ApiKey extends Entity {
             Set<ApiKeyScope> scopes
     ) {
         super(id, createdAt, Optional.empty());
-
         this.ownerId = Objects.requireNonNull(ownerId);
         this.environment = Objects.requireNonNull(environment);
         this.status = Objects.requireNonNull(status);
-
-        this.prefix = requireText(prefix, "Prefix");
+        this.prefix = ApiKey.genartePrefix(environment);
         this.keyHash = requireText(keyHash, "Key hash");
         this.title = requireText(title, "Title");
-
         this.description = description;
         this.expiresAt = expiresAt;
-
         this.allowedIps = immutableCopy(allowedIps);
         this.scopes = immutableCopy(scopes);
 
@@ -222,5 +215,16 @@ public class ApiKey extends Entity {
         return Collections.unmodifiableSet(
                 new HashSet<>(values)
         );
+    }
+
+    public  static  String generateSecret(ApiKeyEnvironment environment) {
+        String prefix = ApiKey.genartePrefix(environment);
+        byte[] randomBytes = new byte[32];
+        SECURE_RANDOM.nextBytes(randomBytes);
+        return prefix + HexFormat.of().formatHex(randomBytes);
+    }
+
+    public  static  String genartePrefix(ApiKeyEnvironment environment) {
+       return  environment == ApiKeyEnvironment.PRODUCTION ? "sk_alive_" : "sk_test_";
     }
 }
